@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        /* Mantengo tus estilos base de Harvard */
+        @page {
+            size: A4;
+            margin: 1.25cm 1.5cm;
+        }
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            color: #000;
+            line-height: 1.3;
+            font-size: 11pt;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        .name {
+            font-size: 16pt;
+            text-transform: uppercase;
+            font-weight: bold;
+            margin-bottom: 2px;
+        }
+        .contact-info {
+            font-size: 9.5pt; /* Ajuste para que entre todo en una línea */
+            border-bottom: 0.5pt solid #000;
+            padding-bottom: 8px;
+            margin-bottom: 10px;
+        }
+        .contact-info a {
+            color: #000;
+            text-decoration: none;
+        }
+        .section-title {
+            font-size: 11pt;
+            font-weight: bold;
+            text-transform: uppercase;
+            border-bottom: 1px solid #000;
+            margin-top: 12px;
+            margin-bottom: 6px;
+            padding-bottom: 1px;
+            display: block;
+            width: 100%;
+        }
+        .description {
+            margin-top: 2px;
+            margin-bottom: 10px;
+            text-align: justify;
+            white-space: pre-line;
+            font-size: 10.5pt;
+        }
+        /* Estilo para las etiquetas de habilidades/idiomas */
+        .skills-container {
+            font-size: 10pt;
+            margin-bottom: 12px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="name">{{ cv.nombre_completo }}</div>
+        <div class="contact-info">
+            {% if cv.localidad %}{{ cv.localidad }} | {% endif %}
+            {{ cv.telefono }} | {{ cv.email }} <br>
+            {% if cv.linkedin %}LinkedIn: {{ cv.linkedin }} | {% endif %}
+            {% if cv.github %}GitHub: {{ cv.github }}{% endif %}
+        </div>
+    </div>
+
+    <div class="section-title">Resumen Profesional</div>
+    <div class="description">{{ cv.resumen }}</div>
+
+    <div class="section-title">Experiencia Laboral</div>
+    <table style="width: 100%; margin-bottom: 2px;">
+        <tr>
+            <td style="font-weight: bold; width: 75%;">{{ cv.puesto }}</td>
+            <td style="text-align: right; font-style: italic; width: 25%;">Actualidad</td>
+        </tr>
+    </table>
+    <div class="description">{{ cv.experiencia }}</div>
+
+    <div class="section-title">Educación</div>
+    <div class="description">{{ cv.educacion }}</div>
+
+    {% if cv.idiomas %}
+    <div class="section-title">Idiomas</div>
+    <div class="description">{{ cv.idiomas }}</div>
+    {% endif %}
+
+</body>
+</html>

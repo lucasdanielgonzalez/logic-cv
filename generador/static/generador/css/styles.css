@@ -1,0 +1,77 @@
+body {
+    background-color: #121212; /* Fondo casi negro puro */
+    color: #e2e8f0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    font-family: 'Inter', sans-serif; /* Tipografía más moderna si la tienes */
+}
+
+.cv-card {
+    background-color: #1e1e1f; /* Gris ceniza oscuro */
+    border: 1px solid #2d2d2e;
+    border-radius: 20px; /* Bordes un poco más redondeados */
+    padding: 2.5rem;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+h2 {
+    background: linear-gradient(90deg, #bb86fc, #03dac6);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    
+    font-weight: 900;
+    text-align: center;
+    margin-bottom: 2.5rem;
+    font-size: 3rem; /* Lo subí un poco para que sea más imponente */
+    letter-spacing: 4px; /* Separamos un poco las letras para que se vea más moderno y técnico */
+    text-transform: uppercase; /* Aseguramos que esté en mayúsculas para más impacto */
+}
+
+.form-label {
+    color: #a0a0a0; /* Gris neutro para que no compita con el título */
+    font-weight: 600;
+    text-transform: uppercase; /* Estilo más profesional/técnico */
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    margin-bottom: 0.6rem;
+}
+
+/* Ajuste para inputs de Django */
+input, textarea {
+    background-color: #262627 !important;
+    border: 1px solid #3a3a3b !important;
+    color: #ffffff !important;
+    border-radius: 10px !important;
+    padding: 12px !important;
+    transition: all 0.3s ease;
+}
+
+input:focus, textarea:focus {
+    border-color: #bb86fc !important; /* El toque violeta */
+    box-shadow: 0 0 0 3px rgba(187, 134, 252, 0.15) !important;
+    outline: none;
+    background-color: #2d2d2e !important;
+}
+
+.btn-primary {
+    background: #bb86fc; /* Color sólido lavanda */
+    color: #000; /* Texto oscuro para contraste */
+    border: none;
+    padding: 14px;
+    font-weight: 800;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-primary:hover {
+    background: #cfabff;
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 15px 20px -5px rgba(187, 134, 252, 0.3);
+    color: #000;
+}
+    

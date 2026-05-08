@@ -1,0 +1,30 @@
+{% extends 'generador/base.html' %}
+
+{% block title %}Logic CV{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="cv-card mt-5">
+            <h2 class="mb-4">LOGIC CV </h2>
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit" class="btn btn-primary w-100">Generar PDF</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="form-group">
+    <datalist id="idiomas-list">
+        <option value="Inglés (Técnico)">
+        <option value="Inglés (Bilingüe)">
+        <option value="Portugués">
+        <option value ="Frances">
+        <option value = "Italiano">
+        <option value = "Aleman">           
+        <option value="Español (Nativo)">
+    </datalist>
+</div>
+{% endblock %}
